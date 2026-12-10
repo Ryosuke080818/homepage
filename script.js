@@ -88,7 +88,10 @@ function showDetail(type) {
   // タイトルとバナー画像を設定
   document.getElementById("detail-title").textContent = data.title;
   document.getElementById("detail-banner").style.backgroundImage = `url('${data.bannerImage}')`;
-  document.getElementById("detail-summary").textContent = data.summary || "";
+
+  const summaryEl = document.getElementById("detail-summary");
+  summaryEl.textContent = data.summary || "";
+  summaryEl.className = `detail-summary is-${type}`;
   
   // 3枚のカードを生成
   const container = document.getElementById("cards-container");
