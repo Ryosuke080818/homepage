@@ -485,6 +485,33 @@ body.is-detail .hamburger.is-active span {
   background: #fff;
 }
 
+/* 詳細ページ：ヘッダー（バナー）と3枚のカードの間にある説明文 */
+.detail-summary {
+  max-width: 930px;
+  margin: 44px auto 0;
+  padding: 20px 24px 20px 28px;
+  background-color: #f6f5f0;
+  border-left: 4px solid #3c4638;
+  border-radius: 12px;
+  color: #222;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+}
+
+/* 陸・海・空で左のアクセントカラーを変えたい場合（任意） */
+.detail-summary.is-land {
+  border-left-color: #3c4638; /* 陸：オリーブ系 */
+}
+
+.detail-summary.is-sea {
+  border-left-color: #244766; /* 海：ネイビー系 */
+}
+
+.detail-summary.is-air {
+  border-left-color: #3b6998; /* 空：スカイ・ブルー系 */
+}
+
 /* 3つのカードレイアウト */
 .cards-container {
   display: flex;
@@ -569,6 +596,13 @@ body.is-detail .hamburger.is-active span {
   .site-title {
     font-size: 26px;
     padding-left: 24px;
+  }
+
+  .detail-summary {
+    margin: 28px 20px 0;
+    padding: 16px 18px 16px 20px;
+    font-size: 15px;
+    line-height: 1.8;
   }
 }
 
