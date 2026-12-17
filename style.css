@@ -806,20 +806,17 @@ body.is-detail .hamburger.is-active span {
   text-transform: uppercase;
 }
 
-/* 各テーマのカード（左アクセント線＋右写真レイアウト） */
+/* 各テーマのカード（見出しが上・箇条書きが下の縦並び） */
 .subpage-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 28px;
-  background-color: #faf9f5;
-  border: 1px solid #e4e0d5;
+  background-color: #fffdf9;
+  border: 1px solid #e3ddd0;
   border-left: 4px solid #3c4638; /* 陸：オリーブ系 */
-  border-radius: 6px;
-  padding: 28px 32px;
-  margin-bottom: 28px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+  padding: 26px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 /* 海・空のアクセントカラー切り替え（必要応じて body に is-sea / is-air を付与） */
@@ -837,11 +834,11 @@ body.is-air .subpage-card {
 }
 
 .subpage-card h2 {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: normal;
-  letter-spacing: 0.05em;
-  color: #111;
-  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+  color: #141414;
+  margin-bottom: 14px;
 }
 
 .subpage-card p {
@@ -850,7 +847,6 @@ body.is-air .subpage-card {
   color: #222;
 }
 
-/* 箇条書きリスト */
 .subpage-list {
   list-style: none;
   padding: 0;
