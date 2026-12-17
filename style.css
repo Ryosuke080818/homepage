@@ -359,8 +359,6 @@ body.is-detail .hamburger.is-active span {
   flex: 1;
   cursor: pointer;
   z-index: 1;
-  /* ホバーが外れた直後だけ重なり順を段階的に下げる（下の @keyframes 参照） */
-  animation: split-leave 0.3s;
   transition: z-index 0s linear var(--lift-time);
 }
 
@@ -369,13 +367,6 @@ body.is-detail .hamburger.is-active span {
   z-index: 10;      /* 新しくホバーした画像や浮き上がり中の画像は最前面へ */
   animation: none;
   transition: z-index 0s;
-}
-
-/* ホバーが外れた画像の重なり順
-   前半：まだ最前面（縮みながら新しい画像に場所を譲る） → 後半：新しい画像の背後へ */
-@keyframes split-leave {
-  0%, 49% { z-index: 11; }
-  50%, 100% { z-index: 5; }
 }
 
 /* ---- シャドウ：box-shadow の値自体は動かさず、透明度と拡大だけを動かす（軽い） ---- */
