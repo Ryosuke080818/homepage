@@ -754,22 +754,27 @@ body.is-detail .hamburger.is-active span {
   padding: 40px 24px 80px;
 }
 
-/* 戻るリンク */
-.subpage-back {
+/* サブページ用の「トップへ戻る」ボタン */
+.back-btn-inline {
   display: inline-block;
   margin-bottom: 24px;
-  color: #333;
-  text-decoration: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  border: 1px solid #d9d5c9;
+  padding: 8px 16px;
+  font-family: inherit;
   font-size: 14px;
-  letter-spacing: 0.04em;
-  transition: opacity 0.2s;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
 }
 
-.subpage-back:hover {
-  opacity: 0.6;
+.back-btn-inline:hover {
+  background: #fff;
+  border-color: #9e9786;
 }
-
-/* ページタイトル（中央寄せ・英字サブタイトル付き） */
+/* ページタイトル */
 .subpage-header {
   text-align: center;
   margin-bottom: 44px;
@@ -799,7 +804,7 @@ body.is-detail .hamburger.is-active span {
   flex-direction: column;
   background-color: #fffdf9;
   border: 1px solid #e3ddd0;
-  border-left: 4px solid #3c4638; /* 陸：オリーブ系 */
+  border-left: 4px solid #3c4638; 
   border-radius: 4px;
   padding: 26px 32px;
   margin-bottom: 24px;
