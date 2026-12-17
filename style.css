@@ -431,25 +431,52 @@ body.is-detail .hamburger.is-active span {
 }
 
 /* 「陸」「海」「空」の文字配置 */
+
+/* 陸・海・空の文字 */
 .kanji {
   position: absolute;
   color: #fff;
   font-size: clamp(60px, 8vw, 110px);
   line-height: 1;
   z-index: 2;
+  isolation: isolate;
   transition: opacity 0.3s ease;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
+
+/* 自然に広がるぼかし */
 .kanji::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -12px -15px;
-  background: rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  border-radius: 8px;
+  inset: -45px -55px;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.16) 40%,
+    rgba(0, 0, 0, 0.05) 70%,
+    transparent 100%
+  );
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  mask-image: radial-gradient(
+    ellipse,
+    black 25%,
+    rgba(0, 0, 0, 0.8) 55%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse,
+    black 25%,
+    rgba(0, 0, 0, 0.8) 55%,
+    transparent 100%
+  );
 }
+
 
 .kanji-land {
   top: 25px;
