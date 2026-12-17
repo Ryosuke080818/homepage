@@ -348,11 +348,6 @@ body.is-detail .hamburger.is-active span {
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.top-floating-link:hover {
-  background-color: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.8);
-}
-
 /* ---- 動かない枠：ホバー判定・クリック・重なり順を担当 ---- */
 .split-item {
   position: relative;
@@ -362,7 +357,6 @@ body.is-detail .hamburger.is-active span {
   transition: z-index 0s linear var(--lift-time);
 }
 
-.split-item:hover,
 .split-item.is-lifted {
   z-index: 10;      /* 新しくホバーした画像や浮き上がり中の画像は最前面へ */
   animation: none;
@@ -383,7 +377,6 @@ body.is-detail .hamburger.is-active span {
   transition: opacity 0.15s ease, transform 0.3s ease;
 }
 
-.split-item:hover::before,
 .split-item.is-lifted::before {
   opacity: 1;
   transform: scale(1.05);
@@ -402,7 +395,7 @@ body.is-detail .hamburger.is-active span {
   will-change: transform;
 }
 
-.split-item:hover .split-inner,
+.split-inner,
 .split-item.is-lifted .split-inner {
   transform: scale(1.05);
 }
@@ -413,12 +406,6 @@ body.is-detail .hamburger.is-active span {
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
-}
-
-.split-item:hover img,
-.split-item.is-lifted img {
-  transform: scale(1.04);
-  /* わずかにズーム */
 }
 
 /* 「陸」「海」「空」の文字配置 */
@@ -494,7 +481,7 @@ body.is-detail .hamburger.is-active span {
   right: 25px;
 }
 
-.split-item:hover .kanji,
+.kanji,
 .split-item.is-lifted .kanji {
   opacity: 0.35;
   /* ホバー時に背面の漢字を少し薄くする */
@@ -515,7 +502,7 @@ body.is-detail .hamburger.is-active span {
   z-index: 3;
 }
 
-.split-item:hover .hover-overlay,
+.hover-overlay,
 .split-item.is-lifted .hover-overlay {
   opacity: 1;
 }
