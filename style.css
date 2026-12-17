@@ -440,6 +440,16 @@ body.is-detail .hamburger.is-active span {
   transition: opacity 0.3s ease;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
+.kanji::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px -15px;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 8px;
+}
 
 .kanji-land {
   top: 25px;
