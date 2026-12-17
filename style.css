@@ -445,9 +445,9 @@ body.is-detail .hamburger.is-active span {
   position: absolute;
   z-index: -1;
   inset: -12px -15px;
-  background: rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   border-radius: 8px;
 }
 
