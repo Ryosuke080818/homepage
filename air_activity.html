@@ -8,24 +8,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- 共通：ハンバーガーメニュー（index.html と同じもの） -->
-    <button class="hamburger" id="js-hamburger" type="button"
-            aria-label="メニューを開く" aria-expanded="false" aria-controls="js-panel">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-
-    <div class="menu-backdrop" id="js-backdrop"></div>
-
-    <nav class="side-panel" id="js-panel" aria-hidden="true" aria-label="メインメニュー">
-        <p class="panel-title">メニュー</p>
-        <div class="panel-body">
-            <a href="index.html" class="panel-home" id="js-menu-home">ホーム</a>
-            <ul class="panel-groups" id="js-menu-groups"></ul>
-        </div>
-    </nav>
-
     <header class="site-title">
         航空自衛隊
     </header>
@@ -55,7 +37,8 @@
 
         
     </main>
-    <script src="script.js"></script>
-
+    <!-- ハンバーガーメニュー -->
+    <script src="data.js"></script>
+    <script src="menu.js"></script>
 </body>
 </html>
