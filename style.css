@@ -782,6 +782,7 @@ body.is-detail .hamburger.is-active span {
 /* 各テーマのカード（左アクセント線＋右写真レイアウト） */
 .subpage-card {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   gap: 28px;
