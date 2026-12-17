@@ -706,3 +706,180 @@ body.is-detail .hamburger.is-active span {
     animation: none !important;
   }
 }
+
+/* ================= 詳細ページ（活動・組織・歴史などのサブページ） ================= */
+.subpage-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* 戻るリンク */
+.subpage-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+}
+
+.subpage-back:hover {
+  opacity: 0.6;
+}
+
+/* ページタイトル（中央寄せ・英字サブタイトル付き） */
+.subpage-header {
+  text-align: center;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #d9d5c9;
+}
+
+.subpage-title {
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.subpage-subtitle {
+  font-family: sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #666;
+  text-transform: uppercase;
+}
+
+/* 各テーマのカード（左アクセント線＋右写真レイアウト） */
+.subpage-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  background-color: #faf9f5;
+  border: 1px solid #e4e0d5;
+  border-left: 4px solid #3c4638; /* 陸：オリーブ系 */
+  border-radius: 6px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* 海・空のアクセントカラー切り替え（必要応じて body に is-sea / is-air を付与） */
+body.is-sea .subpage-card {
+  border-left-color: #244766;
+}
+
+body.is-air .subpage-card {
+  border-left-color: #3b6998;
+}
+
+.subpage-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.subpage-card h2 {
+  font-size: 21px;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  color: #111;
+  margin-bottom: 16px;
+}
+
+.subpage-card p {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: #222;
+}
+
+/* 箇条書きリスト */
+.subpage-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.subpage-list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 10px;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: #222;
+}
+
+.subpage-list li:last-child {
+  margin-bottom: 0;
+}
+
+.subpage-list li::before {
+  content: "・";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #444;
+}
+
+/* カード右側の写真（写真を付ける場合） */
+.subpage-card-media {
+  flex: 0 0 240px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #ece9df;
+}
+
+.subpage-card-media img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+/* ページ下部のフッターナビ */
+.subpage-footer-nav {
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 1px solid #e4e0d5;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.subpage-footer-nav a {
+  color: #333;
+  text-decoration: none;
+}
+
+.subpage-footer-nav a:hover {
+  text-decoration: underline;
+}
+
+/* スマホ・タブレット対応 */
+@media (max-width: 768px) {
+  .subpage-main {
+    padding: 28px 16px 64px;
+  }
+
+  .subpage-card {
+    flex-direction: column;
+    padding: 22px 20px;
+    gap: 20px;
+  }
+
+  .subpage-card-media {
+    flex: none;
+    width: 100%;
+  }
+
+  .subpage-card-media img {
+    height: 190px;
+  }
+}
