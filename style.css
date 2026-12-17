@@ -373,14 +373,12 @@ body.is-detail .hamburger.is-active span {
   transform: scale(1);
   pointer-events: none;
   will-change: opacity, transform;
-  /* 消えるときは速く（縮む前半のうちに消して、重なり順が入れ替わる瞬間に目立たせない） */
-  transition: opacity 0.15s ease, transform 0.3s ease;
+  transition: opacity var(--lift-time) ease, transform var(--lift-time) ease;
 }
 
 .split-item.is-lifted::before {
   opacity: 1;
   transform: scale(1.05);
-  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 /* ---- 実際に拡大する層：画像・黒フィルター・漢字をまとめて拡大 ---- */
@@ -391,11 +389,10 @@ body.is-detail .hamburger.is-active span {
   /* 拡大した部分が隣の画像のホバー判定を邪魔しないようにする */
   pointer-events: none;
   transform: scale(1);
-  transition: transform 0.3s ease;
+  transition: transform var(--lift-time) ease;
   will-change: transform;
 }
 
-.split-inner,
 .split-item.is-lifted .split-inner {
   transform: scale(1.05);
 }
@@ -405,7 +402,11 @@ body.is-detail .hamburger.is-active span {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform var(--lift-time) ease;
+}
+
+.split-item.is-lifted img {
+  transform: scale(1.04);
 }
 
 /* 「陸」「海」「空」の文字配置 */
@@ -418,7 +419,7 @@ body.is-detail .hamburger.is-active span {
   line-height: 1;
   z-index: 2;
   isolation: isolate;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--lift-time) ease;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
@@ -481,10 +482,8 @@ body.is-detail .hamburger.is-active span {
   right: 25px;
 }
 
-.kanji,
 .split-item.is-lifted .kanji {
   opacity: 0.35;
-  /* ホバー時に背面の漢字を少し薄くする */
 }
 
 /* ホバー時の黒フィルターと「詳しく見る」 */
@@ -498,11 +497,10 @@ body.is-detail .hamburger.is-active span {
   align-items: center;
   color: #fff;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--lift-time) ease;
   z-index: 3;
 }
 
-.hover-overlay,
 .split-item.is-lifted .hover-overlay {
   opacity: 1;
 }
