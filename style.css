@@ -901,9 +901,59 @@ body.is-air .subpage-card {
 .subpage-footer-nav a:hover {
   text-decoration: underline;
 }
-
-/* スマホ・タブレット対応 */
+/* スマホ・タブレット表示用の調整 */
 @media (max-width: 768px) {
+  .split-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .top-floating-card {
+    position: static;
+    transform: none;
+    width: calc(100% - 24px);
+    margin: 14px auto 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+  }
+
+  .top-floating-text {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .top-floating-link {
+    margin-top: 8px;
+    font-size: 12.5px;
+  }
+
+  /* flex: 1 のままだと高さが画像の元サイズ任せになり隙間の原因になるため、
+     高さを固定して縦にぴったり並べる */
+  .split-item {
+    flex: none;
+    height: 240px;
+  }
+
+  .detail-banner {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .site-title {
+    font-size: 26px;
+    padding-left: 24px;
+  }
+
+  .detail-summary {
+    margin: 28px 20px 0;
+    padding: 16px 18px 16px 20px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* ▼ サブページ用（追記分） */
   .subpage-main {
     padding: 28px 16px 64px;
   }
