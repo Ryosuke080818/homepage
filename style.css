@@ -27,7 +27,8 @@ body.menu-open {
 .hamburger {
   position: absolute;
   top: 0;
-  right: 0;
+  /* メニューを開いてスクロールバーが消えても、ボタンの位置が動かないようにする（JS が値を入れる） */
+  right: var(--scrollbar-w, 0px);
   width: 75px;
   height: 75px;
   background: none;
@@ -293,6 +294,9 @@ body.is-detail .hamburger.is-active span {
 
 /* 3分割エリア */
 .split-container {
+  /* ホバー演出の所要時間（拡大・縮小・シャドウ・文字の濃さ すべて共通） */
+  --lift-time: 0.15s;
+
   position: relative;
   z-index: 0;        /* 独立した重なり順の枠にして、ホバー中の画像がバーより手前に出ないようにする */
   display: flex;
@@ -309,7 +313,7 @@ body.is-detail .hamburger.is-active span {
   top: 24px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 20; /* ホバー中の .split-item（z-index: 10〜11）より前面に保つ */
+  z-index: 20; /* ホバー中の .split-item より前面に保つ */
   width: min(90vw, 660px);
   padding: 18px 24px;
   background-color: rgba(18, 22, 19, 0.72);
@@ -357,11 +361,14 @@ body.is-detail .hamburger.is-active span {
   z-index: 1;
   /* ホバーが外れた直後だけ重なり順を段階的に下げる（下の @keyframes 参照） */
   animation: split-leave 0.3s;
+  transition: z-index 0s linear var(--lift-time);
 }
 
-.split-item:hover {
-  z-index: 10;      /* 新しくホバーした画像はすぐ最前面へ */
+.split-item:hover,
+.split-item.is-lifted {
+  z-index: 10;      /* 新しくホバーした画像や浮き上がり中の画像は最前面へ */
   animation: none;
+  transition: z-index 0s;
 }
 
 /* ホバーが外れた画像の重なり順
@@ -385,7 +392,8 @@ body.is-detail .hamburger.is-active span {
   transition: opacity 0.15s ease, transform 0.3s ease;
 }
 
-.split-item:hover::before {
+.split-item:hover::before,
+.split-item.is-lifted::before {
   opacity: 1;
   transform: scale(1.05);
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -403,7 +411,8 @@ body.is-detail .hamburger.is-active span {
   will-change: transform;
 }
 
-.split-item:hover .split-inner {
+.split-item:hover .split-inner,
+.split-item.is-lifted .split-inner {
   transform: scale(1.05);
 }
 
@@ -415,7 +424,8 @@ body.is-detail .hamburger.is-active span {
   transition: transform 0.5s ease;
 }
 
-.split-item:hover img {
+.split-item:hover img,
+.split-item.is-lifted img {
   transform: scale(1.04);
   /* わずかにズーム */
 }
@@ -447,7 +457,8 @@ body.is-detail .hamburger.is-active span {
   right: 25px;
 }
 
-.split-item:hover .kanji {
+.split-item:hover .kanji,
+.split-item.is-lifted .kanji {
   opacity: 0.35;
   /* ホバー時に背面の漢字を少し薄くする */
 }
@@ -467,7 +478,8 @@ body.is-detail .hamburger.is-active span {
   z-index: 3;
 }
 
-.split-item:hover .hover-overlay {
+.split-item:hover .hover-overlay,
+.split-item.is-lifted .hover-overlay {
   opacity: 1;
 }
 
@@ -650,6 +662,7 @@ body.is-detail .hamburger.is-active span {
     font-size: 15px;
     line-height: 1.8;
   }
+
   .top-floating-card {
     top: 16px;
     width: calc(100% - 32px);
@@ -660,7 +673,6 @@ body.is-detail .hamburger.is-active span {
     font-size: 13px;
     line-height: 1.65;
   }
-  
 }
 
 /* メニューが1行に収まらないほど狭い画面：
@@ -692,6 +704,10 @@ body.is-detail .hamburger.is-active span {
 
 /* 動きを減らす設定のユーザーにはアニメーションを抑える */
 @media (prefers-reduced-motion: reduce) {
+  .split-container {
+    --lift-time: 0s;
+  }
+
   .side-panel,
   .menu-backdrop,
   .hamburger span,
