@@ -973,3 +973,27 @@ body.is-air .subpage-card {
     height: 190px;
   }
 }
+
+
+/* 陸上自衛隊の主な活動ページ：背景画像（文字はくっきり） */
+body.land-activity-bg {
+  position: relative;
+  min-height: 100vh;
+}
+
+body.land-activity-bg::before {
+  content: "";
+  position: fixed;
+  inset: -16px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("img/land_activity_bg.jpg") center / cover no-repeat;
+  filter: blur(5px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.land-activity-bg .detail-summary,
+body.land-activity-bg .bottom-note {
+  color: #fff;
+}
