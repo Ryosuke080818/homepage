@@ -974,11 +974,11 @@ body.is-air .subpage-card {
   }
 }
 
-
 /* 陸上自衛隊の主な活動ページ：背景画像（文字はくっきり） */
 body.land-activity-bg {
   position: relative;
   min-height: 100vh;
+  background-color: transparent;
 }
 
 body.land-activity-bg::before {
@@ -986,14 +986,22 @@ body.land-activity-bg::before {
   position: fixed;
   inset: -16px;
   background:
-    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
     url("img/land_activity_bg.jpg") center / cover no-repeat;
   filter: blur(5px);
   z-index: -1;
   pointer-events: none;
 }
 
-body.land-activity-bg .detail-summary,
-body.land-activity-bg .bottom-note {
+/* カードをほんのり透かして背景と馴染ませる */
+body.land-activity-bg .subpage-card {
+  background-color: rgba(255, 253, 249, 0.92);
+}
+
+/* 背景が暗くなる見出し・フッターリンクを読みやすくする */
+body.land-activity-bg .subpage-title,
+body.land-activity-bg .subpage-footer-nav,
+body.land-activity-bg .subpage-footer-nav a {
   color: #fff;
+}
 }
