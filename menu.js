@@ -1,10 +1,10 @@
 /* ======================================================================
    ハンバーガーメニュー（全ページ共通）
-   - index.html にも、各詳細ページ（land_activity.html など）にも
+- index.html にも、各詳細ページ（land_activity.html など）にも
      <script src="data.js"></script> と <script src="menu.js"></script> を
      書くだけで、同じメニューが右上に表示されます。
-   - ボタン・暗い幕・パネルの HTML は、この JS が <body> の先頭に挿入します。
-   - メニューの項目は data.js の pageData から自動生成されます。
+- ボタン・暗い幕・パネルの HTML は、この JS が <body> の先頭に挿入します。
+- メニューの項目は data.js の pageData から自動生成されます。
    ====================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
   // index.html（トップ／詳細を切り替えるページ）かどうか
@@ -29,6 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
       </li>`;
   }).join("");
 
+  // ▼ 追加①：ここ（insertAdjacentHTML の直前）に定義する
+  const jointHTML = `
+    <li class="panel-group panel-group--joint">
+      <a href="joint.html" class="group-name">統合・共通組織</a>
+    </li>`;
+
   document.body.insertAdjacentHTML("afterbegin", `
     <!-- ハンバーガーボタン（右上。開くと×印に変形してパネル上に残る） -->
     <button class="hamburger" id="js-hamburger" type="button"
@@ -46,7 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <p class="panel-title">メニュー</p>
       <div class="panel-body">
         <a href="${homeHref}" class="panel-home" id="js-menu-home">ホーム</a>
-        <ul class="panel-groups" id="js-menu-groups">${groupsHTML}</ul>
+        <!-- ▼ 追加②：ul の中身を ${groupsHTML}${jointHTML} にする（中にあった const jointHTML は削除） -->
+        <ul class="panel-groups" id="js-menu-groups">${groupsHTML}${jointHTML}</ul>
       </div>
     </nav>
   `);
