@@ -1005,3 +1005,46 @@ body.land-activity-bg .subpage-footer-nav a {
   color: #fff;
 }
 }
+
+/* 「陸」「海」「空」のマーク画像（300x300px 基準） */
+.split-item img.mark-img {
+  position: absolute;
+  width: clamp(120px, 18vw, 300px); /* 最大300px、画面幅に応じて縮小 */
+  height: auto;                    /* 元画像の比率（1:1）を維持 */
+  max-width: none;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+  transition: opacity var(--lift-time) ease, transform var(--lift-time) ease;
+}
+
+/* 位置調整（背景ズームと干渉しないよう、中央寄せは translate(-50%, -50%) を使う） */
+.mark-land {
+  top: 25px;
+  left: 25px;
+}
+
+.mark-sea {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mark-air {
+  top: 25px;
+  right: 25px;
+}
+
+/* ホバー（浮き上がり）時に少し薄くする */
+.split-item.is-lifted img.mark-img {
+  opacity: 0.35;
+}
+
+/* 動きを減らす設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .split-item img.mark-img {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
