@@ -1009,7 +1009,7 @@ body.land-activity-bg .subpage-footer-nav a {
 /* 「陸」「海」「空」のマーク画像（300x300px 基準） */
 .split-item img.mark-img {
   position: absolute;
-  width: clamp(120px, 18vw, 300px); /* 最大300px、画面幅に応じて縮小 */
+  width: clamp(120px, 18vw, 200px); /* 最大300px、画面幅に応じて縮小 */
   height: auto;                    /* 元画像の比率（1:1）を維持 */
   max-width: none;
   object-fit: contain;
